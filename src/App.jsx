@@ -8,6 +8,7 @@ import About from "./components/About";
 import Footer from "./components/Footer";
 import Cart from "./components/Cart";
 import Contact from "./components/Contact";
+import CartDrawer from "./components/CartDrawer";
 
 import SeedsAndBerries from "./data/SeedsAndBerries";
 import DryfruitsAndNuts from "./data/DryfruitsAndNuts";
@@ -17,44 +18,68 @@ import Gifting from "./data/Gifting";
 
 function App() {
   const [cart, setCart] = useState([]);
+  const [isCartOpen, setIsCartOpen] = useState(false);
 
-  const addToCart = (product) => {
-  setCart((prev) => {
-    const existing = prev.find((item) => item.id === product.id);
+  // ➕ Add / increment
+  const addToCart = (product, change = 1) => {
+    setCart((prev) => {
+      const existing = prev.find((item) => item.id === product.id);
 
-    if (existing) {
-      return prev.map((item) =>
-        item.id === product.id
-          ? { ...item, quantity: item.quantity + 1 }
-          : item
-      );
-    }
+      if (existing) {
+        const newQty = existing.quantity + change;
 
-    return [...prev, { ...product, quantity: 1 }];
-  });
-};
+        if (newQty <= 0) {
+          return prev.filter((item) => item.id !== product.id);
+        }
 
-  const removeFromCart = (id) => {
-  setCart((prev) =>
-    prev
-      .map((item) =>
-        item.id === id
-          ? { ...item, quantity: item.quantity - 1 }
-          : item
-      )
-      .filter((item) => item.quantity > 0)
-  );
-};
+        return prev.map((item) =>
+          item.id === product.id
+            ? { ...item, quantity: newQty }
+            : item
+        );
+      }
 
+      return [...prev, { ...product, quantity: 1 }];
+    });
+  };
+
+  // ➖ Decrement
+  const decrementItem = (id) => {
+    setCart((prev) =>
+      prev
+        .map((item) =>
+          item.id === id
+            ? { ...item, quantity: item.quantity - 1 }
+            : item
+        )
+        .filter((item) => item.quantity > 0)
+    );
+  };
+
+  // 🗑 Remove completely
+  const removeItemCompletely = (id) => {
+    setCart((prev) => prev.filter((item) => item.id !== id));
+  };
 
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
     <div className="font-sans">
-      <Navbar cartCount={cartCount} />
+      <Navbar
+        cartCount={cartCount}
+        onCartClick={() => setIsCartOpen(true)}
+      />
+
+      <CartDrawer
+        isOpen={isCartOpen}
+        onClose={() => setIsCartOpen(false)}
+        cart={cart}
+        addToCart={addToCart}
+        removeFromCart={decrementItem}
+        removeItemCompletely={removeItemCompletely}
+      />
 
       <Routes>
-        {/* Home */}
         <Route
           path="/"
           element={
@@ -63,7 +88,7 @@ function App() {
               <Products
                 cart={cart}
                 addToCart={addToCart}
-                removeFromCart={removeFromCart}
+                removeFromCart={decrementItem}
               />
               <About />
               <Footer />
@@ -71,14 +96,15 @@ function App() {
           }
         />
 
-        {/* Category Pages */}
+        <Route path="/contact" element={<Contact />} />
+
         <Route
           path="/seeds-and-berries"
           element={
             <SeedsAndBerries
               cart={cart}
               addToCart={addToCart}
-              removeFromCart={removeFromCart}
+              removeFromCart={decrementItem}
             />
           }
         />
@@ -89,7 +115,7 @@ function App() {
             <DryfruitsAndNuts
               cart={cart}
               addToCart={addToCart}
-              removeFromCart={removeFromCart}
+              removeFromCart={decrementItem}
             />
           }
         />
@@ -100,7 +126,7 @@ function App() {
             <Mixes
               cart={cart}
               addToCart={addToCart}
-              removeFromCart={removeFromCart}
+              removeFromCart={decrementItem}
             />
           }
         />
@@ -111,7 +137,7 @@ function App() {
             <Snacks
               cart={cart}
               addToCart={addToCart}
-              removeFromCart={removeFromCart}
+              removeFromCart={decrementItem}
             />
           }
         />
@@ -122,24 +148,10 @@ function App() {
             <Gifting
               cart={cart}
               addToCart={addToCart}
-              removeFromCart={removeFromCart}
+              removeFromCart={decrementItem}
             />
           }
         />
-
-        {/* Cart */}
-        <Route
-          path="/cart"
-          element={
-            <Cart
-              cart={cart}
-              addToCart={addToCart}
-              removeFromCart={removeFromCart}
-            />
-          }
-        />
-
-        <Route path="/contact" element={<Contact />} />
       </Routes>
     </div>
   );

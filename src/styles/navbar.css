@@ -229,6 +229,17 @@
   min-width: 16px;
   text-align: center;
 }
+.cart-icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.cart-icon-btn:hover {
+  opacity: 0.8;
+}
 
 @media (max-width: 768px) {
   .menu {

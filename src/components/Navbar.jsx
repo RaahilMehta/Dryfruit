@@ -3,7 +3,7 @@ import "../styles/navbar.css";
 import { Link } from "react-router-dom";
 import { useState } from "react";
 
-export default function Navbar({ cartCount }) {
+export default function Navbar({ cartCount, onCartClick }) {
 
   const [query, setQuery] = useState("");
 
@@ -146,16 +146,19 @@ export default function Navbar({ cartCount }) {
         </div>
 
         <div className="cart">
-          <Link to="/cart"  className="cart-icon">
-            <ShoppingCart size={24}/>
+  <button
+    onClick={onCartClick}
+    className="cart-icon-btn"
+  >
+    <ShoppingCart size={24} />
 
-            {cartCount > 0 && (
-              <span className="cart-count">
-                {cartCount > 9 ? "9+" : cartCount}
-              </span>
-            )}
-          </Link>
-        </div>
+    {cartCount > 0 && (
+      <span className="cart-count">
+        {cartCount > 9 ? "9+" : cartCount}
+      </span>
+    )}
+  </button>
+</div>
 
       </div>
     </nav>
