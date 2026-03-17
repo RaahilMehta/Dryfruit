@@ -1,0 +1,237 @@
+.navbar {
+  font-family: 'IBM Plex Mono', monospace;
+  /* background-color: #B65717; d4e5e7 */
+  background-color: #9f825b;
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 5px 8px rgba(0,0,0,0.1);
+  backdrop-filter: blur(5px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+/* Remove default link colors */
+.navbar a, 
+.navbar a:visited {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Optional: change hover effect */
+.navbar a:hover {
+  color: #452904; /* example: yellow hover */
+}
+
+.menu a {
+  position: relative; /* needed for ::after positioning */
+  text-decoration: none;
+  color: inherit;
+  font-weight: inherit;
+  font-size: inherit;
+  letter-spacing: inherit;
+  transition: color 0.3s ease;
+}
+
+.menu a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px; /* distance from text */
+  height: 2px;   /* thickness of underline */
+  width: 0;
+  background-color: #000000;
+  transition: width 0.3s ease;
+}
+
+.menu a:hover::after {
+  width: 100%; /* expands the line from left to right */
+}
+
+.menu a:hover {
+  color: #000000; /* same hover effect you had for li */
+}
+
+.navbar-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 1.2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 5rem;
+}
+
+.logo {
+  font-size: 3.5rem;
+  font-weight: 600;
+  color: #ffffff;
+  cursor: pointer;
+  /* font-family: 'Roboto', sans-serif; */
+}
+
+.menu {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+  font-weight: 500;
+  /* font-family: 'Roboto', sans-serif; */
+}
+
+.menu li {
+  cursor: pointer;
+  transition: color 0.3s ease;
+  font-weight: 400;
+  letter-spacing: 0.rem;
+  font-size: large;
+}
+
+/* .menu li:hover {
+  color: #09ace8;
+} */
+
+.cart svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.cart svg:hover {
+  color: #452904;
+}
+.cart svg {
+  border-radius: 6px;
+  padding: 8px;
+  background-color: rgba(255,255,255,0.05);
+}
+/* .cart svg:hover {
+  background-color: rgba(113, 229, 231, 0.2);
+} */
+/* Dropdown container */
+/* Mega dropdown styles */
+.dropdown {
+  position: relative;
+}
+
+.dropbtn {
+  cursor: pointer;
+  display: inline-block;
+}
+
+/* Hide dropdown initially */
+.mega-dropdown {
+  display: none;
+  position: absolute;
+  left: 0;
+  top: 100%;
+  background-color: #ededed;
+  width: 800px;
+  padding: 20px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+  border-radius: 12px;
+  z-index: 1000;
+  color: rgb(0, 0, 0);
+}
+
+/* Show on hover */
+.dropdown:hover .mega-dropdown {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Each column inside mega menu */
+.dropdown-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin: 0 15px;
+}
+
+.dropdown-column h4 {
+  color: #ff4d4d;
+  font-size: 16px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  padding-bottom: 5px;
+}
+
+.dropdown-column a {
+  color: #330707;
+  text-decoration: none;
+  font-size: 14px;
+  margin: 5px 0;
+  transition: color 0.2s ease;
+}
+
+.dropdown-column a:hover {
+  color: #B65717; /* yellow accent */
+}
+
+/* Parent hover color */
+.dropdown:hover .dropbtn {
+  color: #f4f4f4;
+}
+.search-container{
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap:6px;
+  background:#000000;
+  padding:10px 16px;
+  border-radius:8px;
+  margin-left:1px;
+}
+
+.search-container input{
+  background:transparent;
+  border:none;
+  outline:none;
+  color:rgb(255, 255, 255);
+  width:180px;
+}
+
+.search-dropdown{
+  position:absolute;
+  top:40px;
+  left:0;
+  width:200px;
+  background:#0C1017;
+  border:1px solid #333;
+  border-radius:8px;
+  overflow:hidden;
+}
+
+.search-item{
+  display:block;
+  padding:8px 12px;
+  text-decoration:none;
+  color:white;
+}
+
+.search-item:hover{
+  background:#adaaaa;
+}
+.cart-icon {
+  position: relative;
+  display: inline-block;
+}
+
+.cart-count {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  background: #ff4d4f;
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 50%;
+  padding: 3px 6px;
+  min-width: 16px;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .menu {
+    display: none;
+  }
+}

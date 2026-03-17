@@ -1,0 +1,50 @@
+/* products.css */
+.products-section {
+  background-color: #4d3a21;
+  font-family: 'IBM Plex Mono', monospace;
+}
+.products-section h2 {
+  margin-top: 0;
+  padding: 4rem 1rem;
+  position: relative;
+}
+.section-heading {
+  font-size: 1.875rem; /* ~30px */
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 2.5rem;
+  color: #fff;
+}
+.news-banner {
+  position: sticky;       /* sticky instead of absolute */
+  bottom: 0;              /* stick to bottom of viewport */
+  left: 0;
+  width: 100%;            /* full width */
+  background: #201302;       /* black bar */
+  color: #fff;            /* white text */
+  text-align: center;
+  font-weight: bold;
+  font-size: 1.2rem;
+  padding: 0.25px 0;
+  z-index: 50;            /* ensure it stays above content */
+  animation: slideUp 0.8s ease-out forwards;
+}
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr); /* 4 cards per row */
+  gap: 20px; /* spacing between cards */
+  padding: 0 20px;
+}
+
+
+/* Slide-up animation */
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}

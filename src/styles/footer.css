@@ -1,0 +1,31 @@
+.footer {
+    background-color: #E7DED0;
+    text-align: center;
+    padding: 30px 0;
+}
+
+/* Copyright text */
+.footer-text {
+    color: #000;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+/* Icon container */
+.footer-icons {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+}
+
+/* Icons */
+.footer-icons a {
+    color: #000;
+    font-size: 22px;
+    transition: color 0.2s ease;
+}
+
+/* Hover effect */
+.footer-icons a:hover {
+    color: #555;
+}

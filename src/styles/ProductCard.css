@@ -1,0 +1,124 @@
+/* Parent container (make sure your cards are wrapped inside this) */
+.product-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 1px; /* space between cards */
+}
+
+/* Adjusted product card */
+.product-card {
+  background: #e7ded0;
+  border-radius: 4px;
+  padding: 50px;
+  text-align: center;
+  box-shadow: 0 8px 10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease;
+  height: 240px; /* slightly smaller */
+  width: 180px;  /* adjust width so 5 fit per row */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+
+.product-image {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 1px;
+}
+
+.product-name {
+  font-size: 1.125rem; /* ~18px */
+  font-weight: 600;
+}
+
+.product-price {
+  color: #4b5563; /* gray-600 */
+  margin-bottom: 8px;
+}
+
+/* Button with blocky cartoon shadow */
+.product-button {
+  margin-top: 12px;
+  padding: 12px 24px;
+  background: #201302; /* blue */
+  color: #fff;
+  font-weight: bold;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  /* box-shadow: 4px 4px 0px #e7ded0; */
+  transition: all 0.2s ease;
+}
+
+.product-button:hover {
+  /* transform: translate(2px, 2px); */
+  box-shadow: 2px 2px 0px;
+  background: #9f825b; /* darker blue */
+}
+
+
+
+
+
+
+
+/* product button for inside categories */
+
+
+.product-price {
+  font-size: 26px;
+  font-weight: 600;
+  margin-top: 0px;
+  margin-bottom: 0.2rem;
+}
+
+.product-buttons {
+  display: inline;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+
+.cart-button {
+  background: #201302;
+  color: white;
+  padding: 18px 68px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.cart-button:hover {
+  background: #9f825b;
+}
+
+
+.quantity-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  background-color: #2b1a0a;
+  padding: 8px 16px;
+  border-radius: 10px;
+  color: white;
+  font-weight: 600;
+}
+
+.quantity-controls button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 4px 10px;
+}
+
+.quantity-controls button:hover {
+  opacity: 0.7;
+}

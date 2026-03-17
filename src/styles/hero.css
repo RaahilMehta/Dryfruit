@@ -1,0 +1,65 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap");
+
+.hero {
+  position: relative;
+  height: 89vh; /* full screen height */
+  width: 100%;
+  background-image: url("../assets/Play.png"); /* imported directly in CSS */
+  background-size: cover;   /* make sure it fills */
+  background-position: center; /* keep centered */
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.0); /* dark overlay for readability */
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  color: white;
+  max-width: 700px;
+  padding: 20px;
+}
+
+
+.hero-content button {
+
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 700; /* bold */
+  font-size: 1.3rem;
+  padding: 20px 50px;
+  background-color: #fafafa; /* amber-600 */
+  color: rgb(0, 0, 0);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.hero-content button::after {
+  /* content: " →";  */
+  position: absolute;
+  font-size: 1rem;
+  right: 20px;
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: all 0.3s ease;
+}
+
+.hero-content button:hover {
+  /* background-color: #502306; */
+  background-color: #4d3a21;
+  color: #ffffff;
+}
+
+.hero-content button:hover::after {
+  opacity: 1;
+  transform: translateX(0);
+}

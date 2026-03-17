@@ -1,0 +1,27 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap');
+
+section {
+  font-family: "IBM Plex Mono", monospace;
+}
+/* about.css */
+
+
+
+.about-section{
+  background-color: #E7DED0;
+}
+
+/* Left padding for heading and paragraph inside About section */
+.about-section h2 {
+  text-align: center; /* adjust to taste (3rem ≈ 48px) */
+}
+.about-section p {
+  padding-left: 3rem; /* adjust to taste (3rem ≈ 48px) */
+}
+
+/* Keep the centered max-width while the text itself is indented */
+.about-section p {
+  max-width: 48rem;
+  margin-left: auto;
+  margin-right: auto;
+}
